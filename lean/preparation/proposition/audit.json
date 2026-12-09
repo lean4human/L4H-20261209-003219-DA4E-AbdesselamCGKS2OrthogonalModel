@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+      "clause": "dimension-and-finite-volume",
+      "conclusion": "The dimension threshold and finite volume quantifier are preserved.",
+      "definitions": "Finite lattice volumes can be relabeled by Fin p and every cardinality occurs in the integer lattice.",
+      "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+      "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+      "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+      "quantifiers": "Every integer N ≥ 3 and every finite set of sites.",
+      "scope_and_credit": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+      "clause": "invariant-free-law",
+      "conclusion": "spinMeasure is the one-spin law and the moment uses its independent product.",
+      "definitions": "The angular measure of a measurable part of the sphere is dimension times the Euclidean volume of its cone with radii in (0,1), by Measure.toSphere_apply'. Orthogonal maps take each such cone to the cone of the image and preserve Euclidean volume. Normalization gives the unique invariant probability measure. The finite product measure supplies independent spins. The monomial is the product of real dot products to natural powers over unordered distinct pairs.",
+      "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+      "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+      "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+      "quantifiers": "For every allowed dimension and each site.",
+      "scope_and_credit": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+      "clause": "pairs-and-moments",
+      "conclusion": "moment is the expectation of the indicated pair monomial under the free law.",
+      "definitions": "Edge p is defined by the increasing order of the two indices. The inner product is the sum of real coordinate products.",
+      "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+      "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+      "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+      "quantifiers": "For every natural exponent vector on unordered pairs.",
+      "scope_and_credit": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+      "clause": "interaction-indices",
+      "conclusion": "shift computes the exact row-vector multiplication of equation (1).",
+      "definitions": "The row vector times the matrix gives a natural exponent vector on the pairs.",
+      "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+      "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+      "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+      "quantifiers": "Every m ≥ 0, every natural interaction matrix and every natural multi-index.",
+      "scope_and_credit": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+      "clause": "coefficient-splits",
+      "conclusion": "The product of Nat.choose weights is the product of binomial coefficients on p. 4.",
+      "definitions": "The bound on alpha ensures that truncated subtraction gives the unique natural complement beta.",
+      "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+      "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+      "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+      "quantifiers": "For each gamma, sum over all and only the natural alpha and beta with alpha + beta = gamma.",
+      "scope_and_credit": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+      "clause": "coefficient-sign",
+      "conclusion": "For every coefficient index gamma, equation (1) requires the binomially weighted sum to be nonnegative. The positive term uses moments at a+b+alpha V and beta V. The subtracted term uses a+alpha V and b+beta V. Fin (gamma i + 1) indexes each coordinate split exactly once.",
+      "definitions": "Here r = alpha V and s = beta V.",
+      "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+      "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+      "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+      "quantifiers": "For all allowed dimensions, volumes, matrices, observables and coefficient indices.",
+      "scope_and_credit": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1938cac359fd4098419c94b0318836874d3cbaf939cb3425ad4a19481cc5fedd",
+  "repository": "lean4human/L4H-20261209-003219-DA4E-AbdesselamCGKS2OrthogonalModel",
+  "reviewer_operation": "site-review-e5zKJ1jrfLvsLj_xOE1CUMbE3cy7naTu-C0vhm7yAGw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2 (2 August 2022), section 1, Conjecture 1.1, O(N) clause (p. 5), equation (1) (p. 4), and the model definition (pp. 2–3). Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes. The angular measure of a measurable part of the sphere is dimension times the Euclidean volume of its cone with radii in (0,1), by Measure.toSphere_apply'. Orthogonal maps take each such cone to the cone of the image and preserve Euclidean volume. Normalization gives the unique invariant probability measure. The finite product measure supplies independent spins. The monomial is the product of real dot products to natural powers over unordered distinct pairs. For every coefficient index gamma, equation (1) requires the binomially weighted sum to be nonnegative. The positive term uses moments at a+b+alpha V and beta V. The subtracted term uses a+alpha V and b+beta V. Fin (gamma i + 1) indexes each coordinate split exactly once. The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant. Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+  "source_digest": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc",
+  "target_id": "proposition"
+}

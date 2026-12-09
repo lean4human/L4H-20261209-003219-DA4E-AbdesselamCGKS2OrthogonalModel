@@ -24,6 +24,30 @@
           "value": "逐项证明这些系数非负，即可推出任意非负耦合下的 Griffiths–Kelly–Sherman 第二相关不等式，涵盖以自旋两两内积的高次单项式为相互作用项的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+        "correspondence": {
+          "conclusion": "For every coefficient index gamma, equation (1) requires the binomially weighted sum to be nonnegative. The positive term uses moments at a+b+alpha V and beta V. The subtracted term uses a+alpha V and b+beta V. Fin (gamma i + 1) indexes each coordinate split exactly once.",
+          "correspondence": "The English and Chinese statements and the frozen Lean target give the same free moments, dimensions, arbitrary rows, and coefficient sign.",
+          "definitions": "The angular measure of a measurable part of the sphere is dimension times the Euclidean volume of its cone with radii in (0,1), by Measure.toSphere_apply'. Orthogonal maps take each such cone to the cone of the image and preserve Euclidean volume. Normalization gives the unique invariant probability measure. The finite product measure supplies independent spins. The monomial is the product of real dot products to natural powers over unordered distinct pairs.",
+          "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+          "reviewer": "site-review-e5zKJ1jrfLvsLj_xOE1CUMbE3cy7naTu-C0vhm7yAGw",
+          "scope": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+          "source_statement": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2 (2 August 2022), section 1, Conjecture 1.1, O(N) clause (p. 5), equation (1) (p. 4), and the model definition (pp. 2–3). https://arxiv.org/html/2207.07603v2#S1.Thmconjecture1"
+        },
+        "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+        "domains": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+        "evidence": {
+          "audit_sha256": "1bfd172ce59de90f7a0d1a3b845b41bbca5532b31904402717de0a97616f2250",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1938cac359fd4098419c94b0318836874d3cbaf939cb3425ad4a19481cc5fedd"
+        },
+        "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+        "preparer": "site-publication-d736a4dcffd2d84c972cf0c73b171a005a8e98e0",
+        "reviewer": "site-review-e5zKJ1jrfLvsLj_xOE1CUMbE3cy7naTu-C0vhm7yAGw",
+        "source_sha256": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc",
+        "target_digest": "b1a7207013543c721dec0841d83ee20c378f62c6237f17ca057c9110a508fc81"
+      },
       "source": {
         "authors": [
           "Abdelmalek Abdesselam"
@@ -34,7 +58,7 @@
         "revision": "d736a4dcffd2d84c972cf0c73b171a005a8e98e0",
         "sha256": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b1a7207013543c721dec0841d83ee20c378f62c6237f17ca057c9110a508fc81"
     }
   }

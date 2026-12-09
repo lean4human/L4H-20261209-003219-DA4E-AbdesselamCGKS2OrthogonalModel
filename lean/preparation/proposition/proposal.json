@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 3$ be an integer and choose any finite set of $p$ sites",
+      "id": "dimension-and-finite-volume",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ), 3 ≤ N → ∀ (p m : ℕ) (V : Fin m → Edge p → ℕ)\n    (a b : Edge p → ℕ) (γ : Fin m → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unique $O(N)$-invariant Borel probability measure on the unit sphere",
+      "id": "invariant-free-law",
+      "lean_fragment": "noncomputable def AbdesselamCGKS2.spinMeasure (N : ℕ) : MeasureTheory.Measure (Spin N) :=\n  let angular := (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin N))).toSphere\n  (angular Set.univ)⁻¹ • angular",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M(c)=\\mathbb E\\!\\left[\\prod_{(i,j)\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{ij}}\\right]",
+      "id": "pairs-and-moments",
+      "lean_fragment": "noncomputable def AbdesselamCGKS2.moment (N p : ℕ) (a : Edge p → ℕ) : ℝ :=\n  MeasureTheory.integral (MeasureTheory.Measure.pi (fun _ : Fin p => spinMeasure N))\n    (fun σ => ∏ e : Edge p,\n      (∑ k : Fin N, (σ e.val.1).val k * (σ e.val.2).val k) ^ a e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(\\alpha V)_e=\\sum_{i=1}^m\\alpha_i V_{i,e}$",
+      "id": "interaction-indices",
+      "lean_fragment": "def AbdesselamCGKS2.shift {m p : ℕ} (V : Fin m → Edge p → ℕ) (α : Fin m → ℕ) : Edge p → ℕ :=\n  fun e => ∑ i : Fin m, α i * V i e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\substack{\\alpha,\\beta\\in\\mathbb N^m\\\\\\alpha+\\beta=\\gamma}}",
+      "id": "coefficient-splits",
+      "lean_fragment": "    0 ≤ ∑ α : (i : Fin m) → Fin (γ i + 1),\n      let αNat : Fin m → ℕ := fun i => (α i).val\n      let β : Fin m → ℕ := fun i => γ i - αNat i\n      let r := shift V αNat\n      let s := shift V β\n      (∏ i : Fin m, (Nat.choose (γ i) (αNat i) : ℝ)) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl[M(a+b+\\alpha V)M(\\beta V)-M(a+\\alpha V)M(b+\\beta V)\\bigr]",
+      "id": "coefficient-sign",
+      "lean_fragment": "    0 ≤ ∑ α : (i : Fin m) → Fin (γ i + 1),\n      let αNat : Fin m → ℕ := fun i => (α i).val\n      let β : Fin m → ℕ := fun i => γ i - αNat i\n      let r := shift V αNat\n      let s := shift V β\n      (∏ i : Fin m, (Nat.choose (γ i) (αNat i) : ℝ)) *\n        (moment N p (a + b + r) * moment N p s - moment N p (a + r) * moment N p (b + s))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d736a4dcffd2d84c972cf0c73b171a005a8e98e0",
+  "reading": {
+    "en": {
+      "contribution": "The target states the O(N) clause of Conjecture 1.1 for every integer N ≥ 3 and every coefficient of equation (1).",
+      "credit": "Abdelmalek Abdesselam formulated the conjecture in 2022. He credits Ira Herbst and Bernhard Baumgartner for the zero-coupling inequality.",
+      "motivation": "Coefficient positivity would imply the second Griffiths–Kelly–Sherman inequality at all nonnegative couplings for the allowed monomial interactions.",
+      "statement": "Let $N\\ge 3$ be an integer and choose any finite set of $p$ sites, labelled $1,\\ldots,p$. Put $E=\\{(i,j):1\\le i<j\\le p\\}$. The spins $\\sigma_i$ are independent and each has the unique $O(N)$-invariant Borel probability measure on the unit sphere $S^{N-1}\\subset\\mathbb R^N$. For $c\\in\\mathbb N^E$ write\n$$\nM(c)=\\mathbb E\\!\\left[\\prod_{(i,j)\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{ij}}\\right].\n$$\nFor every $m\\ge 0$, every $V\\in\\mathbb N^{m\\times E}$, every $a,b\\in\\mathbb N^E$, and every $\\gamma\\in\\mathbb N^m$, prove that\n$$\n\\sum_{\\substack{\\alpha,\\beta\\in\\mathbb N^m\\\\\\alpha+\\beta=\\gamma}}\n\\left(\\prod_{i=1}^m \\binom{\\gamma_i}{\\alpha_i}\\right)\n\\bigl[M(a+b+\\alpha V)M(\\beta V)-M(a+\\alpha V)M(b+\\beta V)\\bigr]\n\\ge 0.\n$$\n\nHere $(\\alpha V)_e=\\sum_{i=1}^m\\alpha_i V_{i,e}$ and all multi-index sums are componentwise.",
+      "title": "Abdesselam’s coefficient-wise Griffiths–Kelly–Sherman second inequality conjecture for the O(N) model"
+    },
+    "zh": {
+      "contribution": "形式化涵盖猜想 1.1 的 O(N) 分句，适用于每个整数维数 N ≥ 3 和式 (1) 的每个系数。",
+      "credit": "Abdelmalek Abdesselam 于 2022 年提出该猜想，并将零耦合不等式归功于 Ira Herbst 和 Bernhard Baumgartner。",
+      "motivation": "逐项系数非负可推出任意非负耦合下的 Griffiths–Kelly–Sherman 第二不等式，涵盖以两两内积的单项式给出的相互作用。",
+      "statement": "设 $N\\ge 3$ 为整数，任取由 $1,\\ldots,p$ 编号的有限格点集，令 $E=\\{(i,j):1\\le i<j\\le p\\}$。各自旋 $\\sigma_i$ 相互独立，均服从单位球面 $S^{N-1}\\subset\\mathbb R^N$ 上唯一的 $O(N)$ 不变 Borel 概率测度。对 $c\\in\\mathbb N^E$，记\n$$\nM(c)=\\mathbb E\\!\\left[\\prod_{(i,j)\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{ij}}\\right].\n$$\n证明对任意 $m\\ge 0$、$V\\in\\mathbb N^{m\\times E}$、$a,b\\in\\mathbb N^E$ 和 $\\gamma\\in\\mathbb N^m$，都有\n$$\n\\sum_{\\substack{\\alpha,\\beta\\in\\mathbb N^m\\\\\\alpha+\\beta=\\gamma}}\n\\left(\\prod_{i=1}^m \\binom{\\gamma_i}{\\alpha_i}\\right)\n\\bigl[M(a+b+\\alpha V)M(\\beta V)-M(a+\\alpha V)M(b+\\beta V)\\bigr]\n\\ge 0.\n$$\n\n其中 $(\\alpha V)_e=\\sum_{i=1}^m\\alpha_i V_{i,e}$，多重指标逐分量相加。",
+      "title": "Abdesselam 的 O(N) 模型系数逐项 Griffiths–Kelly–Sherman 第二不等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-003219-DA4E-AbdesselamCGKS2OrthogonalModel",
+  "review_scope": {
+    "boundary_cases": "The endpoint N = 3 is included. For m = 0 or gamma = 0 there is one split of the zero multi-index, so the expression is the zero-coupling covariance. For p = 0 or 1 there are no pair observables and the monomials are constant.",
+    "correspondence": {
+      "conclusion": "For every coefficient index gamma, equation (1) requires the binomially weighted sum to be nonnegative. The positive term uses moments at a+b+alpha V and beta V. The subtracted term uses a+alpha V and b+beta V. Fin (gamma i + 1) indexes each coordinate split exactly once.",
+      "correspondence": "The English and Chinese statements and the frozen Lean target give the same free moments, dimensions, arbitrary rows, and coefficient sign.",
+      "definitions": "The angular measure of a measurable part of the sphere is dimension times the Euclidean volume of its cone with radii in (0,1), by Measure.toSphere_apply'. Orthogonal maps take each such cone to the cone of the image and preserve Euclidean volume. Normalization gives the unique invariant probability measure. The finite product measure supplies independent spins. The monomial is the product of real dot products to natural powers over unordered distinct pairs.",
+      "hypotheses": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+      "reviewer": "site-review-e5zKJ1jrfLvsLj_xOE1CUMbE3cy7naTu-C0vhm7yAGw",
+      "scope": "Abdelmalek Abdesselam proposed the O(N) clause in 2022. Section 4, Problem 1 and the acknowledgements credit Ira Herbst and Bernhard Baumgartner for zero-coupling GKS 2, the constant coefficient of equation (1). The complex projective clause, the padded questions and the determinant-power statement concern other propositions.",
+      "source_statement": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2 (2 August 2022), section 1, Conjecture 1.1, O(N) clause (p. 5), equation (1) (p. 4), and the model definition (pp. 2–3). https://arxiv.org/html/2207.07603v2#S1.Thmconjecture1"
+    },
+    "dependencies": "Mathlib supplies Euclidean coordinate spaces, Haar angular measure and its finite product, real Bochner integration, and Nat.choose. Row multiplication is a finite sum.",
+    "domains": "Dimension N is a natural number with N ≥ 3. Fin p indexes an arbitrary finite set of sites up to relabeling, and Edge p represents each unordered distinct pair once. The number of rows m is arbitrary. V, a, b and gamma range over all natural entries of the respective sizes.",
+    "nonvacuity": "For every allowed dimension, the angular measure has positive finite total mass. All moment integrands are continuous and bounded on the finite product of compact spheres. The split set always contains alpha = 0.",
+    "preparer": "site-publication-d736a4dcffd2d84c972cf0c73b171a005a8e98e0",
+    "reviewer": "site-review-e5zKJ1jrfLvsLj_xOE1CUMbE3cy7naTu-C0vhm7yAGw",
+    "source_sha256": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc",
+    "target_digest": "b1a7207013543c721dec0841d83ee20c378f62c6237f17ca057c9110a508fc81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdelmalek Abdesselam"
+    ],
+    "locator": "Section 1, Conjecture 1.1, O(N) clause (p. 5). See equation (1) (p. 4) and the definition of the O(N) model (pp. 2–3).",
+    "path": "README.md",
+    "prior_credit": "Abdelmalek Abdesselam formulated the coefficient-wise conjecture. In Section 4, Problem 1, he credits Ira Herbst and B. Baumgartner with the zero-coupling inequality for the O(N) model, which gives the constant coefficient in equation (1).",
+    "revision": "d736a4dcffd2d84c972cf0c73b171a005a8e98e0",
+    "sha256": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc"
+  },
+  "source_digest": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc",
+  "sources": {
+    "README.md": {
+      "sha256": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Constructions.Pi\nimport Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace\nimport Mathlib.Data.Nat.Choose.Basic\n\nabbrev AbdesselamCGKS2.Spin (N : ℕ) := Metric.sphere (0 : EuclideanSpace ℝ (Fin N)) 1\n\nabbrev AbdesselamCGKS2.Edge (p : ℕ) := {e : Fin p × Fin p // e.1 < e.2}\n\nopen AbdesselamCGKS2\n\n/-- Normalize the angular measure induced by Euclidean volume on the unit sphere. -/\nnoncomputable def AbdesselamCGKS2.spinMeasure (N : ℕ) : MeasureTheory.Measure (Spin N) :=\n  let angular := (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin N))).toSphere\n  (angular Set.univ)⁻¹ • angular\n\n/-- Free moment of a monomial in the pair inner products at `p` sites. -/\nnoncomputable def AbdesselamCGKS2.moment (N p : ℕ) (a : Edge p → ℕ) : ℝ :=\n  MeasureTheory.integral (MeasureTheory.Measure.pi (fun _ : Fin p => spinMeasure N))\n    (fun σ => ∏ e : Edge p,\n      (∑ k : Fin N, (σ e.val.1).val k * (σ e.val.2).val k) ^ a e)\n\n/-- Row-vector multiplication of a coefficient multi-index by the interaction matrix. -/\ndef AbdesselamCGKS2.shift {m p : ℕ} (V : Fin m → Edge p → ℕ) (α : Fin m → ℕ) : Edge p → ℕ :=\n  fun e => ∑ i : Fin m, α i * V i e\n\n/-- Conjecture 1.1, O(N) clause, with coefficients from equation (1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ), 3 ≤ N → ∀ (p m : ℕ) (V : Fin m → Edge p → ℕ)\n    (a b : Edge p → ℕ) (γ : Fin m → ℕ),\n    0 ≤ ∑ α : (i : Fin m) → Fin (γ i + 1),\n      let αNat : Fin m → ℕ := fun i => (α i).val\n      let β : Fin m → ℕ := fun i => γ i - αNat i\n      let r := shift V αNat\n      let s := shift V β\n      (∏ i : Fin m, (Nat.choose (γ i) (αNat i) : ℝ)) *\n        (moment N p (a + b + r) * moment N p s - moment N p (a + r) * moment N p (b + s))\n",
+    "state": "preparing",
+    "target_digest": "b1a7207013543c721dec0841d83ee20c378f62c6237f17ca057c9110a508fc81"
+  },
+  "target_id": "proposition"
+}
