@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-003219-DA4E-AbdesselamCGKS2OrthogonalModel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 3$ be an integer and choose any finite set of $p$ sites, labelled $1,\\ldots,p$. Put $E=\\{(i,j):1\\le i<j\\le p\\}$. The spins $\\sigma_i$ are independent and each has the unique $O(N)$-invariant Borel probability measure on the unit sphere $S^{N-1}\\subset\\mathbb R^N$. For $c\\in\\mathbb N^E$ write\n$$\nM(c)=\\mathbb E\\!\\left[\\prod_{(i,j)\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{ij}}\\right].\n$$\nFor every $m\\ge 0$, every $V\\in\\mathbb N^{m\\times E}$, every $a,b\\in\\mathbb N^E$, and every $\\gamma\\in\\mathbb N^m$, prove that\n$$\n\\sum_{\\substack{\\alpha,\\beta\\in\\mathbb N^m\\\\\\alpha+\\beta=\\gamma}}\n\\left(\\prod_{i=1}^m \\binom{\\gamma_i}{\\alpha_i}\\right)\n\\bigl[M(a+b+\\alpha V)M(\\beta V)-M(a+\\alpha V)M(b+\\beta V)\\bigr]\n\\ge 0.\n$$\n\nHere $(\\alpha V)_e=\\sum_{i=1}^m\\alpha_i V_{i,e}$ and all multi-index sums are componentwise.",
+          "title": "Abdesselam’s coefficient-wise Griffiths–Kelly–Sherman second inequality conjecture for the O(N) model",
+          "value": "The coefficient inequalities would imply the second Griffiths–Kelly–Sherman correlation inequality at every nonnegative coupling, including interactions built from higher-degree monomials in the pair inner products."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 3$ 为整数，任取由 $1,\\ldots,p$ 编号的有限格点集，令 $E=\\{(i,j):1\\le i<j\\le p\\}$。各自旋 $\\sigma_i$ 相互独立，均服从单位球面 $S^{N-1}\\subset\\mathbb R^N$ 上唯一的 $O(N)$ 不变 Borel 概率测度。对 $c\\in\\mathbb N^E$，记\n$$\nM(c)=\\mathbb E\\!\\left[\\prod_{(i,j)\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{ij}}\\right].\n$$\n证明对任意 $m\\ge 0$、$V\\in\\mathbb N^{m\\times E}$、$a,b\\in\\mathbb N^E$ 和 $\\gamma\\in\\mathbb N^m$，都有\n$$\n\\sum_{\\substack{\\alpha,\\beta\\in\\mathbb N^m\\\\\\alpha+\\beta=\\gamma}}\n\\left(\\prod_{i=1}^m \\binom{\\gamma_i}{\\alpha_i}\\right)\n\\bigl[M(a+b+\\alpha V)M(\\beta V)-M(a+\\alpha V)M(b+\\beta V)\\bigr]\n\\ge 0.\n$$\n\n其中 $(\\alpha V)_e=\\sum_{i=1}^m\\alpha_i V_{i,e}$，多重指标逐分量相加。",
+          "title": "Abdesselam 的 O(N) 模型系数逐项 Griffiths–Kelly–Sherman 第二不等式猜想",
+          "value": "逐项证明这些系数非负，即可推出任意非负耦合下的 Griffiths–Kelly–Sherman 第二相关不等式，涵盖以自旋两两内积的高次单项式为相互作用项的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdelmalek Abdesselam"
+        ],
+        "locator": "Section 1, Conjecture 1.1, O(N) clause (p. 5). See equation (1) (p. 4) and the definition of the O(N) model (pp. 2–3).",
+        "path": "README.md",
+        "prior_credit": "Abdelmalek Abdesselam formulated the coefficient-wise conjecture. In Section 4, Problem 1, he credits Ira Herbst and B. Baumgartner with the zero-coupling inequality for the O(N) model, which gives the constant coefficient in equation (1).",
+        "revision": "d736a4dcffd2d84c972cf0c73b171a005a8e98e0",
+        "sha256": "ebdb341140d854ce9546a4e34347d146a80fb5b84d6a0c0eec308721eb12dcbc"
+      },
+      "state": "preparing",
+      "target_digest": "b1a7207013543c721dec0841d83ee20c378f62c6237f17ca057c9110a508fc81"
+    }
+  }
 }
